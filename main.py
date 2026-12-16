@@ -385,10 +385,12 @@ def _sigma(n):
 
 
 def main():
-    names = [name for name in os.listdir("/input") if name.endswith(".in")]
+    input_dir = os.environ.get('MAKEFUN_INPUT_DIR') or '/input'
+    output_dir = os.environ.get('MAKEFUN_OUTPUT_DIR') or '/output'
+    names = [name for name in os.listdir(input_dir) if name.endswith(".in")]
     names.sort()
     name = names[0]
-    with open("/input/" + name, "rb") as f:
+    with open(os.path.join(input_dir, name), "rb") as f:
         data = f.read()
     nums = list(map(int, data.split()))
     if not nums:
@@ -407,9 +409,9 @@ def main():
                 v = sigma(x)
                 cache[x] = v
             append(str(v))
-    os.makedirs("/output", exist_ok=True)
+    os.makedirs(output_dir, exist_ok=True)
     out_name = name[:-3] + ".out"
-    with open("/output/" + out_name, "wb") as f:
+    with open(os.path.join(output_dir, out_name), "wb") as f:
         if out_lines:
             f.write(("\n".join(out_lines) + "\n").encode())
         else:
